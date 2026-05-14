@@ -1,31 +1,31 @@
 import Login from "./Login";
 import Browse from "./Browse";
 import ErrorPage from "./ErrorPage";
-import { createBrowserRouter, RouterProvider } from "react-router";
+
+import {
+  createHashRouter,
+  RouterProvider,
+} from "react-router-dom";
+
+const appRouter = createHashRouter([
+  {
+    path: "/",
+    element: <Login />,
+    errorElement: <ErrorPage />,
+  },
+  {
+    path: "/browse",
+    element: <Browse />,
+    errorElement: <ErrorPage />,
+  },
+  {
+    path: "*",
+    element: <ErrorPage />,
+  },
+]);
 
 const Body = () => {
-  const appRouter = createBrowserRouter([
-    {
-      path: "/",
-      element: <Login />,
-      errorElement: <ErrorPage />, 
-    },
-    {
-      path: "/browse",
-      element: <Browse />,
-      errorElement: <ErrorPage />,
-    },
-    {
-      path: "*", // catch-all for any undefined route
-      element: <ErrorPage />,
-    },
-  ]);
-
-  return (
-    <div>
-      <RouterProvider router={appRouter} />
-    </div>
-  );
+  return <RouterProvider router={appRouter} />;
 };
 
 export default Body;
